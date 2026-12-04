@@ -578,12 +578,19 @@ export function StudentRequestForm({ programs, userId, requesterName, usedRegist
 
       <fieldset disabled={submitting} className="form-section form-step form-step--4">
         <legend className="sr-only">{steps[3].label}</legend>
-        <label data-review-field="public-url"><FieldTitle icon="link">{text.publicLink}</FieldTitle><input required type="url" pattern="https://.*" value={draft.publicWorkUrl} onChange={(e) => set("publicWorkUrl", e.target.value)} placeholder="https://..." /></label>
+        <label data-review-field="approval-signature"><FieldTitle icon="document">A ata ou folha de aprovação tem alguma assinatura manuscrita?</FieldTitle>
+          <select required value={draft.approvalSignature} onChange={(event) => {
+            const approvalSignature = event.target.value === "handwritten" ? "handwritten" : event.target.value === "electronic" ? "electronic" : "";
+            setDraft((current) => ({ ...current, approvalSignature, approvalPageConfirmed: false, sharedFileUnchangedConfirmed: false }));
+          }}><option value="">{text.select}</option><option value="handwritten">Sim, inclusive assinatura manuscrita digitalizada</option><option value="electronic">Não, todas são eletrônicas</option></select>
+        </label>
+        {draft.approvalSignature === "handwritten" && <p className="field-help">Compartilhe uma pasta com dois PDFs: o trabalho final sem a ata e a ata assinada. Qualquer pessoa com o link deve poder ler os dois arquivos.</p>}
+        <label data-review-field="public-url"><FieldTitle icon="link">{draft.approvalSignature === "handwritten" ? "Link público da pasta com o trabalho e a ata" : text.publicLink}</FieldTitle><input required type="url" pattern="https://.*" value={draft.publicWorkUrl} onChange={(e) => set("publicWorkUrl", e.target.value)} placeholder="https://..." /></label>
         <div className="public-link-guidance"><FieldNote>{formFieldHints[uiLanguage].publicResource} {text.noPdf}<br />{text.linkNote}<br /><Link className="public-link-guidance__guide" href="/ajuda/artigos/compartilhar-link-publico" target="_blank" rel="noopener noreferrer"><AppIcon name="external" />{text.guide}</Link></FieldNote></div>
         <div className="declarations">
           <label className="check" data-review-field="declaration-approved"><input required type="checkbox" checked={draft.defendedAndApproved} onChange={(e) => set("defendedAndApproved", e.target.checked)} /> {text.declarations[0]}</label>
           <label className="check" data-review-field="declaration-file"><input required type="checkbox" checked={draft.finalFileConfirmed} onChange={(e) => set("finalFileConfirmed", e.target.checked)} /> {text.declarations[1]}</label>
-          <label className="check" data-review-field="declaration-approval"><input required type="checkbox" checked={draft.approvalPageConfirmed} onChange={(e) => set("approvalPageConfirmed", e.target.checked)} /> {text.declarations[2]}</label>
+          <label className="check" data-review-field="declaration-approval"><input required type="checkbox" checked={draft.approvalPageConfirmed} onChange={(e) => set("approvalPageConfirmed", e.target.checked)} /> {draft.approvalSignature === "handwritten" ? "Confirmo que a pasta contém a ata datada e assinada por todos os membros da banca, em PDF separado do trabalho." : text.declarations[2]}</label>
           <label className="check" data-review-field="declaration-shared-file"><input required type="checkbox" checked={draft.sharedFileUnchangedConfirmed} onChange={(e) => set("sharedFileUnchangedConfirmed", e.target.checked)} /> {sharedFileDeclarationCopy[uiLanguage].declaration}</label>
           <label className="check declaration-cancellation" data-review-field="declaration-cancellation"><input required type="checkbox" checked={draft.cancellationAcknowledged} onChange={(e) => set("cancellationAcknowledged", e.target.checked)} /><strong>{cancellationAcknowledgementCopy[uiLanguage].declaration}</strong></label>
         </div>
@@ -719,6 +726,7 @@ function getReviewItems(draft: StudentRequestDraft, programs: Program[], text: C
     ...draft.people.committeeMembers.map((member, index) => ({ label: guidanceFor(text).memberPosition.replace("{number}", String(index + (draft.people.coadvisor.trim() ? 3 : 2))), step: 2, field: `committee-${index}`, optional: true, valid: !member.trim() || validName(member) })),
     ...Array.from({ length: pairCount }, (_, index) => columns.map((column) => requiredKeywords(draft[column.key], column.language)[index])).flat(),
     ...(pairCount > 5 ? [{ label: ({ pt: "Remova as linhas extras: o máximo é cinco.", en: "Remove extra rows: the maximum is five.", es: "Elimine las filas adicionales: el máximo es cinco.", de: "Entfernen Sie zusätzliche Zeilen: maximal fünf sind erlaubt.", fr: "Supprimez les lignes supplémentaires : le maximum est de cinq.", it: "Rimuovi le righe in più: il massimo è cinque." } as Record<FormLanguage, string>)[copyLanguage(text)], step: 3, field: `keyword-${columns[0].language}-5`, valid: false }] : []),
+    { label: "Tipo de assinatura da ata", step: 4, field: "approval-signature", valid: Boolean(draft.approvalSignature) },
     { label: text.publicHttps, step: 4, field: "public-url", valid: isPublicWorkUrlCandidate(draft.publicWorkUrl), issue: formFieldHints[copyLanguage(text)].publicResource },
     { label: dateFieldCopy[copyLanguage(text)].deposit, step: 2, field: "deposit-year", valid: validWorkDate(draft.depositDate) },
     { label: program?.work_type === "thesis" || program?.work_type === "dissertation" ? dateFieldCopy[copyLanguage(text)].defense : dateFieldCopy[copyLanguage(text)].presentation, step: 2, field: "defense-year", valid: validWorkDate(draft.defenseDate) && validWorkDate(draft.depositDate) && draft.defenseDate <= draft.depositDate },
@@ -726,7 +734,7 @@ function getReviewItems(draft: StudentRequestDraft, programs: Program[], text: C
     { label: text.illustrationsReview, step: 2, field: "illustrations", valid: ["yes", "no"].includes(draft.hasIllustrations) },
     ...draft.specialCases.map((specialCase) => ({ label: specialCase === "cotutelle" ? text.cotutelle : text.doubleDegree, step: 2, field: `special-case-${specialCase}`, valid: true })),
     { label: text.libraryNote, step: 4, field: "library-note", optional: true, valid: draft.libraryNote.length <= 2000 },
-    ...text.declarationReview.map((label, index) => ({ label, step: 4, field: ["declaration-approved", "declaration-file", "declaration-approval"][index], valid: [draft.defendedAndApproved, draft.finalFileConfirmed, draft.approvalPageConfirmed][index] })),
+    ...text.declarationReview.map((label, index) => ({ label: index === 2 && draft.approvalSignature === "handwritten" ? "Ata assinada em PDF separado na pasta" : label, step: 4, field: ["declaration-approved", "declaration-file", "declaration-approval"][index], valid: [draft.defendedAndApproved, draft.finalFileConfirmed, draft.approvalPageConfirmed][index] })),
     { label: sharedFileDeclarationCopy[copyLanguage(text)].review, step: 4, field: "declaration-shared-file", valid: draft.sharedFileUnchangedConfirmed },
     { label: cancellationAcknowledgementCopy[copyLanguage(text)].review, step: 4, field: "declaration-cancellation", valid: draft.cancellationAcknowledged },
   ];
@@ -735,7 +743,7 @@ function getReviewItems(draft: StudentRequestDraft, programs: Program[], text: C
     author: draft.people.author, title: draft.title, subtitle: draft.subtitle,
     "original-language": draft.originalLanguageSelected ? languageName(draft.originalLanguage, text) : "", advisor: draft.people.advisor,
     coadvisor: draft.people.coadvisor, "library-note": draft.libraryNote,
-    "public-url": draft.publicWorkUrl, "deposit-year": draft.depositDate,
+    "approval-signature": draft.approvalSignature === "handwritten" ? "Há assinatura manuscrita" : draft.approvalSignature === "electronic" ? "Todas eletrônicas" : "", "public-url": draft.publicWorkUrl, "deposit-year": draft.depositDate,
     "defense-year": draft.defenseDate, extent: draft.extentCount,
     illustrations: draft.hasIllustrations === "yes" ? text.yes : draft.hasIllustrations === "no" ? text.no : "",
     "birth-year-acknowledgement": draft.people.birthYearAcknowledged ? text.yes : "",

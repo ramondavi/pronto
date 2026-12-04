@@ -27,7 +27,7 @@ const steps: { title: string; description: string; icon: AppIconName }[] = [
   { title: "Coleção", description: "Selecione a coleção já confirmada em Antes de começar.", icon: "book" },
   { title: "Tipo de documento", description: "Selecione o tipo de documento já confirmado para este trabalho.", icon: "document" },
   { title: "Descrição", description: "Preencha os campos com os dados disponíveis abaixo. Complete no RI resumo, área CNPq, acesso e embargo, quando houver.", icon: "edit" },
-  { title: "Arquivo", description: "Envie o PDF final com a ficha catalográfica e marque-o como arquivo principal. Siga o formato exigido pelo RI.", icon: "upload" },
+  { title: "Arquivo", description: "Envie o PDF final com a ficha catalográfica e marque-o como arquivo principal. Se houver alguma assinatura manuscrita na ata, envie a ata em um PDF separado e defina acesso restrito para esse arquivo. Se todas as assinaturas forem eletrônicas, mantenha a ata dentro do PDF do trabalho. Siga o formato exigido pelo RI.", icon: "upload" },
   { title: "Verificação", description: "Na revisão final do RI, confira os dados preenchidos e o PDF enviado. Corrija o que for necessário antes de concluir.", icon: "review" },
   { title: "Licença", description: "Leia as opções e escolha a licença adequada ao seu trabalho diretamente no RI.", icon: "shield" },
   { title: "Distribuição", description: "Leia e decida sobre a licença de distribuição exibida pelo RI.", icon: "document" },
