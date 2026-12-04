@@ -6,6 +6,8 @@ A partir de agora, cada pull request deve acrescentar uma nota datada à seção
 
 ## Em preparação
 
+- 04/12/2026: carrega a Barra Brasil pelo endereço oficial da CAPES quando o servidor principal falha.
+
 - 04/12/2026: distingue atas manuscritas e eletrônicas no pedido da ficha, na conferência e nas instruções de autodepósito. Simplifica o estado de link conferido, esclarece cancelamentos no feed e mantém links do governo acessíveis quando a Barra Brasil oficial não carrega.
 
 - 24/11/2026: concilia o inventário do Guia da Equipe com os 61 capítulos já publicados e registra no estado do projeto a migração aplicada na reorganização das seções.
