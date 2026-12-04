@@ -16,7 +16,7 @@ test("exibe a barra institucional do Governo Brasileiro", async () => {
   assert.match(layout, /ConditionalGovernmentBar/);
   assert.match(conditional, /GovernmentBar/);
   assert.match(conditional, /guia-equipe/);
-  assert.match(conditional, /barra\.brasil\.gov\.br\/barra_2\.0\.js/);
+  assert.match(conditional, /barrabrasil\.capes\.gov\.br\/2\.0\/barra_2\.0\.js/);
   assert.match(bar, /id="barra-brasil"/);
   assert.doesNotMatch(bar, /government-bar/);
   assert.match(bar, /Portal do Governo Brasileiro/);
