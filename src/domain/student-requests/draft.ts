@@ -19,6 +19,7 @@ export type StudentRequestDraft = {
   originalLanguageSelected: boolean;
   equivalentTitles: { language: "" | RequestLanguage; title: string }[];
   otherTitles: string[];
+  approvalSignature: "" | "handwritten" | "electronic";
   publicWorkUrl: string;
   people: { author: string; additionalAuthors: string[]; committeeMembers: string[]; birthYearAcknowledged: boolean; birthYearAuthorIndex: number | null; advisor: string; advisorNoteLabel: string; coadvisor: string; coadvisorNoteLabel: string };
   keywordsPt: string[];
@@ -57,6 +58,7 @@ export const emptyStudentRequestDraft: StudentRequestDraft = {
   equivalentTitles: [],
   otherTitles: [],
   publicWorkUrl: "",
+  approvalSignature: "",
   people: { author: "", additionalAuthors: [], committeeMembers: [], birthYearAcknowledged: false, birthYearAuthorIndex: null, advisor: "", advisorNoteLabel: "Orientador", coadvisor: "", coadvisorNoteLabel: "Coorientador" },
   keywordsPt: ["", "", ""],
   keywordsEn: ["", "", ""],
@@ -127,6 +129,7 @@ export function restoreStudentRequestDraft(value: unknown): StudentRequestDraft 
       Object.assign(restored, { [key]: source[key] });
     }
   }
+  restored.approvalSignature = source.approvalSignature === "handwritten" || source.approvalSignature === "electronic" ? source.approvalSignature : "";
   const legacyDraft = source.originalLanguageSelected === undefined;
   const legacyHasWork = Boolean(String(source.title ?? "").trim()) || Boolean(String(source.registrationNumber ?? "").trim()) || (Array.isArray(source.equivalentTitles) && source.equivalentTitles.some((item) => Boolean(String(record(item).title ?? "").trim())));
   restored.originalLanguageSelected = source.originalLanguageSelected === true || (legacyDraft && typeof source.originalLanguage === "string" && legacyHasWork);

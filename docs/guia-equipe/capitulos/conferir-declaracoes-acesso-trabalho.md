@@ -32,3 +32,5 @@ Use logo após assumir o atendimento, antes de revisar os metadados. É preciso 
 Enquanto o estudante corrige o link, os controles de declaração ficam indisponíveis. Falha ao registrar a conferência ou a decisão não significa sucesso: atualize o atendimento e confira o estado antes de repetir. Para rever declarações de um atendimento próprio quando a ação estiver disponível, use **Rever declarações** no menu de ações da fila; descarte a revisão sem salvar apenas se não quiser registrar a mudança.
 
 > **Captura a inserir:** etapa **Declarações e acesso ao trabalho** de protocolo fictício, com o link, os três grupos de **Cumpriu / Não cumpriu** e os botões de decisão. Faça uma captura separada de **Solicitar ajuste do link**, sem endereço ou arquivo real.
+
+Se houver assinatura manuscrita, abra a pasta e confira o PDF final do trabalho e o PDF separado da ata, incluindo a data e as assinaturas de todos os membros. O status de acesso conferido permanece após a confirmação.
